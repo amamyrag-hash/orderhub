@@ -14,61 +14,63 @@ class PlaceOrderService
 {
     public function handle(Customer $customer , array $items):Order
     {
-        $items=$this->mergeItems($items);
+       $items= $this->mergeItems($items);
 
-        return DB::transaction(function() use ($customer,$items){
-            $products = Product::query()
-            ->whereIn('id' , array_keys($items))
-            ->orderBy('id')
-            ->lockForUpdate()
-            ->get()
-            ->keyBy('id');
+       return DB::transaction(function() use($customer , $items) {
+          $products= Product::query()
+          ->whereIn('id' , array_keys($items))
+          ->orderBy('id')
+          ->lockForUpdate()
+          ->get()
+          ->keyBy('id');
 
-            foreach($items as $productId => $quantity){
+          foreach($items as $productId=>$quantity){
             $product= $products->get($productId);
 
-            if(! $product){
-                 throw new ProductNotFoundException($productId);
+            if(!$product){
+                throw new ProductNotFoundException($productId);
             }
+
             if($product->stock < $quantity){
                 throw new InsufficientStockException($product , $quantity);
             }
-        }
-        $order = Order::create([
-            'user_id'=>$customer->id,
-            'status'=>'pending',
-            'total_amount'=> 0
-        ]);
+          }
 
-        $total=0;
+          $order= Order::create([
+             'customer_id'=>$customer->id,
+             'status'=>'pending',
+             'total_amount'=>0
+          ]);
 
-        foreach($items as $productId => $quantity){
-            $product = $products->get($productId);
-            $unitPrice = $product->price;
+          $total=0;
+
+          foreach($items as $productId=>$quantity){
+            $product= $products->get($productId);
+            $unitprice= $product->price;
 
             $order->items()->create([
-                'product_id'=> $productId,
-                'quantity'=>$quantity,
-                'unit_price'=>$unitPrice
+                'product_id'=>$productId,
+                'quantity'=> $quantity,
+                'unit_price'=>$unitprice
             ]);
-            $product->decrement('stock' , $quantity);
-            $total += $unitPrice * $quantity;
-        }
-        $order->update(['total_amount'=>$total]);
 
-        return $order->load('items');
-        });
+            $total+= $unitprice * $quantity;
+          }
 
+          $order->update(['unit_price'=>$total]);
+          return $order;
+       });
+       
     }
 
     private function mergeItems(array $items):array
     {
-        $merged = [];
-
-        foreach ($items as $item){
-            $id=(int) $item['product_id'];
-            $merged[$id] = ($merged[$id] ?? 0) + (int) $item['quantity'];
+        $merge=[];
+        foreach($items as $item){
+            $id= (int) $item['product_id'];
+            $merge[$id] = ($merge[$id] ?? 0) + ($item['quantity']);
         }
-        return $merged;
+
+        return $merge;
     }
 }

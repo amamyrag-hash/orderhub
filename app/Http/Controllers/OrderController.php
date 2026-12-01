@@ -38,7 +38,7 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request  , PlaceOrderService $service)
     {
         try{
-            $order= $service->handle($request->user() , $request->validated('items'));
+            $order= $service->handle($request->user()->customer , $request->validated('items'));
             return response()->json([$order , 201]);
 
         }catch(InsufficientStockException | ProductNotFoundException $e){
