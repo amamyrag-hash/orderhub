@@ -34,44 +34,8 @@ class OrderController extends Controller
      */
     public function store(StoreOrderRequest $request )
     {
-    
-        
-       $order = DB::transaction(function () use ($request) {
-             $order=Order::create([
-                'customer_id'=> 2,
-                'total_amount'=> 0
-            ]);
-
-            $total=0;
-          foreach($request->items as $item) {
-            $product = Product::lockForUpdate()->findOrFail($item['product_id']);
-            if($product->stock < $item['quantity']){
-                throw new Exception('موجودی کافی نیست');
-            }
-            $total+= $item['quantity'] * $product->price;
-            
-
-            OrderItem::create([
-                'product_id'=> $item['product_id'],
-                'order_id'=>$order->id,
-                'quantity'=> $item['quantity'] ,
-                'unit_price'=> $product->price
-            ]);
-
-            $product->decrement('stock' , $item['quantity']);
-          }
-
-          $order->update([
-            'total_amount'=>$total
-          ]);
-           return $order;
-        }) ;
-
-        
-
-       
+        //
     }
-
     /**
      * Display the specified resource.
      */
