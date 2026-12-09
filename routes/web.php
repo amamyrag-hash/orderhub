@@ -1,24 +1,45 @@
 <?php
 
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Models\Category;
 use App\Models\Order;
-use Illuminate\Support\Facades\DB;
+use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('products' , ProductController::class)->except('show');
+// جایگزین موقت چون صفحه‌ی لاگین ندارید (auth برای مهمان به route('login') ریدایرکت می‌کند)
+Route::get('/login', fn () => response('Login required', 401))->name('login');
 
-Route::get('/orders', function (){
-    $orders=Order::with('items.product')->latest()->paginate(10);
-    return[
-        'queries'=>count(DB::getQueryLog()),
-        'orders'=>$orders
-    ];
+Route::middleware('auth')->group(function () {
+
+    // محصولات
+    Route::resource('products', ProductController::class)->only(['index'])
+        ->middleware('can:viewAny,' . Product::class);
+    Route::resource('products', ProductController::class)->only(['create', 'store'])
+        ->middleware('can:create,' . Product::class);
+    Route::resource('products', ProductController::class)->only(['edit', 'update'])
+        ->middleware('can:update,product');
+    Route::resource('products', ProductController::class)->only(['destroy'])
+        ->middleware('can:delete,product');
+
+    // سفارش‌ها
+    Route::get('/orders', [OrderController::class, 'index'])->can('viewAny', Order::class);
+    Route::post('/orders', [OrderController::class, 'store'])->can('create', Order::class);
+    Route::get('/orders/{order}', [OrderController::class, 'show'])->can('view', 'order');
+    Route::put('/orders/{order}', [OrderController::class, 'update'])->can('update', 'order');
+    Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->can('delete', 'order');
 });
+
+// پنل ادمین (Gate)
+Route::middleware(['auth', 'can:access-admin-panel'])
+    ->prefix('admin')
+    ->group(function () {
+        Route::get('/dashboard', fn () => response()->json(['message' => 'پنل ادمین']));
+    });
 
 Route::get('category', function () {
     $categories = Category::withCount('products')->get();

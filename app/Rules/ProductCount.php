@@ -30,7 +30,7 @@ class ProductCount implements ValidationRule , DataAwareRule
 
         $productID = Arr::get($this->data, $productKey);
 
-        $product = Product::find(Arr::get($this->data, $productID));
+        $product = Product::find($productID);
 
         if(! $product || $value > $product->stock)
             {

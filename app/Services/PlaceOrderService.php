@@ -55,6 +55,7 @@ class PlaceOrderService
             ]);
 
             $total+= $unitprice * $quantity;
+            $product->decrement('stock' , $quantity);
           }
 
           $order->update(['unit_price'=>$total]);

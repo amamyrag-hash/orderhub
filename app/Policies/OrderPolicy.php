@@ -12,6 +12,11 @@ class OrderPolicy
     /**
      * Determine whether the user can view any models.
      */
+    public function before(Customer $customer , string $ability): ?bool
+    {
+        return $customer->isAdmin() ? true : null;
+
+    }
     public function viewAny(User $user): bool
     {
         return true;
@@ -28,9 +33,9 @@ class OrderPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(Customer $customer): bool
     {
-        return true;
+        return false;
     }
 
     /**
@@ -38,7 +43,7 @@ class OrderPolicy
      */
     public function update(Customer $customer, Order $order): bool
     {
-        return $order->customer_id===$customer->id;
+        return false;
     }
 
     /**
@@ -46,13 +51,13 @@ class OrderPolicy
      */
     public function delete(Customer $customer, Order $order): bool
     {
-        return $order->customer_id===$customer->id;
+        return false;
     }
 
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, Order $order): bool
+    public function restore(Customer $customer, Order $order): bool
     {
         return false;
     }
@@ -60,7 +65,7 @@ class OrderPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, Order $order): bool
+    public function forceDelete(Customer $customer, Order $order): bool
     {
         return false;
     }

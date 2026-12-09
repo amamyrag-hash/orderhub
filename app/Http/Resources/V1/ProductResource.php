@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Resources;
+namespace App\Http\Resources\V1;
 
+use App\Http\Resources\V1\CategoryResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -19,7 +20,8 @@ class ProductResource extends JsonResource
            "price"=> $this->price,
            "description"=>$this->description,
            "stock"=>$this->stock,
-           "barcode"=>$this->barcod
+           "barcode"=>$this->barcod,
+           "category"=>new CategoryResource($this->whenLoaded('category'))
         ];
     }
 }

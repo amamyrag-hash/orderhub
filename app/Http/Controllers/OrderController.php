@@ -19,9 +19,12 @@ class OrderController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $order = Order::orderBy("id","desc")->paginate(10);
+        return Order::visibleTo($request->user())
+        ->with('items.product')
+        ->latest()
+        ->paginate(10);
     }
 
     /**
@@ -38,7 +41,7 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request  , PlaceOrderService $service)
     {
         try{
-            $order= $service->handle($request->user()->customer , $request->validated('items'));
+            $order= $service->handle($request->user(), $request->validated('items'));
             return response()->json([$order , 201]);
 
         }catch(InsufficientStockException | ProductNotFoundException $e){
@@ -52,9 +55,9 @@ class OrderController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Order $order)
     {
-        //
+        return $order->load('items.product');
     }
 
     /**
@@ -78,8 +81,9 @@ class OrderController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Order $order)
     {
-        //
+        $order->delete();
+        return response()->noContent();
     }
 }
