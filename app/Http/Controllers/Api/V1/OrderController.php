@@ -27,7 +27,7 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request)
     {
         $order= Order::create($request->validated());
-        return new OrderResource($order->load('items'));
+        return new OrderResource($order->load('items.product'));
     }
 
     /**
@@ -35,7 +35,7 @@ class OrderController extends Controller
      */
     public function show(Order $order)
     {
-        return new OrderResource($order->load('items'));
+        return new OrderResource($order->load('items.product'));
     }
 
     /**
@@ -44,7 +44,7 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order)
     {
         $order->update($request->validated());
-        return new OrderResource($order->load('items'));
+        return new OrderResource($order->load('items.product'));
     }
 
     /**
