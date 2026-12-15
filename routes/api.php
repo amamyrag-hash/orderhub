@@ -13,7 +13,7 @@ Route::get('/user', function (Request $request) {
 
 Route::post('/register' , [AuthController::class , 'register']);
 
-Route::post('/login' , [AuthController::class , 'login']);
+Route::post('/login' , [AuthController::class , 'login'])->middleware('throttle:login');;
 
 Route::middleware(['auth:sanctum' , 'throttle:api'])->group(function(){
 
@@ -22,19 +22,16 @@ Route::middleware(['auth:sanctum' , 'throttle:api'])->group(function(){
     Route::post('/logout' , [AuthController::class , 'logout']);
 
 
-    Route::prefix('V1')->name('v1.')->group(function(){
+    Route::prefix('v1')->name('v1.')->group(function(){
     Route::apiResource('/products' , ProductController::class);
    });
 
-    Route::prefix('V2')->name('v2.')->group(function(){
+    Route::prefix('v2')->name('v2.')->group(function(){
     Route::apiResource('/products' , V2ProductController::class);
    });
 });
 
-Route::post('/register' , [AuthController::class , 'register']);
 
-Route::post('/login' , [AuthController::class , 'login'])->middleware('throttle:login');
-
-Route::apiResource('orders' , OrderController::class)->only(['index' , 'store', 'show']);
+Route::apiResource('orders' , OrderController::class)->only(['index' , 'store', 'show'])->middleware('auth:sanctum');
 
 

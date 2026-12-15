@@ -8,7 +8,7 @@ use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Mcp\Request;
+use Illuminate\Http\Request;
 
 class AppServiceProvider extends ServiceProvider
 {

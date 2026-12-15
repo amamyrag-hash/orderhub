@@ -4,9 +4,10 @@ namespace Database\Factories;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Category;
 
 /**
- * @extends Factory<Model>
+ * @extends Factory<Category>
  */
 class CategoryFactory extends Factory
 {
@@ -21,4 +22,5 @@ class CategoryFactory extends Factory
             "name"=>fake()->words(3, true),
         ];
     }
+
 }
