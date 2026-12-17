@@ -19,7 +19,7 @@ class DiscountServiceProvider extends ServiceProvider
             $driver = config('orderhub.discount.driver');
 
             return match ($driver) {
-                'percentage' =>new PercentageDiscount (
+                'percentage' => new PercentageDiscount(
                     config('orderhub.discount.percentage.percent'),
                 ),
                 'fixed' => new FixedAmountDiscount(

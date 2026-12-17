@@ -18,18 +18,18 @@ class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'=>fake()->name(),
-            'email'=>fake()->unique()->safeEmail(),
-            'phone'=> fake()->phoneNumber(),
-            'address'=>fake()->address(),
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
+            'phone' => fake()->phoneNumber(),
+            'address' => fake()->address(),
         ];
     }
 
     public function whitoutContact()
-        {
-            return $this->state(fn() =>[
-                'phone'=>null,
-                'address'=>null,
-            ]);
-        }
+    {
+        return $this->state(fn () => [
+            'phone' => null,
+            'address' => null,
+        ]);
+    }
 }

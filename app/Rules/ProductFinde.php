@@ -18,8 +18,8 @@ class ProductFinde implements ValidationRule
     {
         $product = Product::find($value);
 
-        if (!$product) {
-            $fail("این محصول موجود نمیباشد");
+        if (! $product) {
+            $fail('این محصول موجود نمیباشد');
         }
     }
 }

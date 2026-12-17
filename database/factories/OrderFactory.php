@@ -21,17 +21,17 @@ class OrderFactory extends Factory
     public function definition(): array
     {
         return [
-            'customer_id'=> Customer::factory(),
-            'status'=> fake()->randomElement(['draft','pending','invoiced' , 'paid' , 'shipped' , 'canceled']),
-            'total_amount'=> 0,
+            'customer_id' => Customer::factory(),
+            'status' => fake()->randomElement(['draft', 'pending', 'invoiced', 'paid', 'shipped', 'canceled']),
+            'total_amount' => 0,
         ];
     }
+
     public function draft(): static
     {
-        return $this->state(fn () =>['status'=>'draft']);
+        return $this->state(fn () => ['status' => 'draft']);
     }
 
-    
     public function pending(): static
     {
         return $this->state(fn () => ['status' => 'pending']);
@@ -39,7 +39,7 @@ class OrderFactory extends Factory
 
     public function invoiced(): static
     {
-        return $this->state(fn () => ['status'=> 'invoiced']);
+        return $this->state(fn () => ['status' => 'invoiced']);
     }
 
     public function paid(): static
@@ -74,9 +74,9 @@ class OrderFactory extends Factory
                 $quantity = fake()->numberBetween(1, 5);
 
                 OrderItem::create([
-                    'order_id'   => $order->id,
+                    'order_id' => $order->id,
                     'product_id' => $product->id,
-                    'quantity'   => $quantity,
+                    'quantity' => $quantity,
                     'unit_price' => $product->price,
                 ]);
 

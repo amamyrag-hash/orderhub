@@ -7,4 +7,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/discount-demo' , [DiscountController::class,'show']);
+Route::get('/discount-demo', [DiscountController::class, 'show']);

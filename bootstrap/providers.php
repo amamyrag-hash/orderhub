@@ -1,6 +1,9 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\DiscountServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\DiscountServiceProvider::class,
+    AppServiceProvider::class,
+    DiscountServiceProvider::class,
 ];

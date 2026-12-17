@@ -5,10 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
-use App\Models\OrderItem;
-use App\Models\Product;
-use Exception;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
@@ -18,7 +14,7 @@ class OrderController extends Controller
      */
     public function index()
     {
-        $order = Order::orderBy("id","desc")->paginate(10);
+        $order = Order::orderBy('id', 'desc')->paginate(10);
     }
 
     /**
@@ -32,10 +28,11 @@ class OrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreOrderRequest $request )
+    public function store(StoreOrderRequest $request)
     {
         //
     }
+
     /**
      * Display the specified resource.
      */
@@ -57,7 +54,7 @@ class OrderController extends Controller
      */
     public function update(UpdateOrderRequest $request, Order $order)
     {
-        DB::transaction(function() use ($request,$order ){
+        DB::transaction(function () use ($request, $order) {
             $order->update($request->validated());
         });
     }
