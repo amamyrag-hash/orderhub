@@ -16,11 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('sku', 50)->unique();
             $table->text('description')->nullable();
-
-
             $table->decimal('price', 10, 2);
-
-            
             $table->smallInteger('stock')->default(0);
             $table->softDeletes();
             $table->timestamps();
