@@ -30,7 +30,7 @@ class ProductFactory extends Factory
 
     public function outOfStock(): static
     {
-        return $this->state(fn () => ['stock' => 0]);
+        return $this->state(fn () => ['stock' => 10]);
     }
 
     public function withoutDescription(): static

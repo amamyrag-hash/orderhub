@@ -2,9 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\InsufficientStockException;
+use App\Exceptions\ProductNotFoundException;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
+<<<<<<< HEAD
+=======
+use App\Services\PlaceOrderService;
+use Illuminate\Http\Request;
+>>>>>>> database
 use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
@@ -12,9 +19,16 @@ class OrderController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+<<<<<<< HEAD
         $order = Order::orderBy('id', 'desc')->paginate(10);
+=======
+        return Order::visibleTo($request->user())
+            ->with('items.product')
+            ->latest()
+            ->paginate(10);
+>>>>>>> database
     }
 
     /**
@@ -28,17 +42,33 @@ class OrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
+<<<<<<< HEAD
     public function store(StoreOrderRequest $request)
     {
         //
+=======
+    public function store(StoreOrderRequest $request, PlaceOrderService $service)
+    {
+        try {
+            $order = $service->handle($request->user(), $request->validated('items'));
+
+            return response()->json([$order, 201]);
+
+        } catch (InsufficientStockException|ProductNotFoundException $e) {
+            return response()->json([
+                'message' => $e->getMessage(),
+            ]);
+        }
+
+>>>>>>> database
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Order $order)
     {
-        //
+        return $order->load('items.product');
     }
 
     /**
@@ -62,8 +92,10 @@ class OrderController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Order $order)
     {
-        //
+        $order->delete();
+
+        return response()->noContent();
     }
 }

@@ -3,6 +3,10 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+<<<<<<< HEAD
+=======
+use Illuminate\Database\Eloquent\Builder;
+>>>>>>> database
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -44,4 +48,16 @@ class Order extends Model
             }
         });
     }
+<<<<<<< HEAD
+=======
+
+    public function scopeVisibleTo(Builder $query, Customer $customer): Builder
+    {
+        if ($customer->isAdmin()) {
+            return $query;
+        }
+
+        return $query->where('customer_id', $customer->id);
+    }
+>>>>>>> database
 }
