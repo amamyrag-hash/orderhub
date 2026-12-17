@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Category;
 
 /**
  * @extends Factory<Category>
@@ -19,8 +19,7 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            "name"=>fake()->words(3, true),
+            'name' => fake()->words(3, true),
         ];
     }
-
 }

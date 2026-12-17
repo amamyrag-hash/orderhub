@@ -5,19 +5,18 @@ namespace App\Policies;
 use App\Models\Customer;
 use App\Models\Product;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class ProductPolicy
 {
     /**
      * Determine whether the user can view any models.
      */
-    public function before(Customer $customer , string $ability): ?bool
+    public function before(Customer $customer, string $ability): ?bool
     {
         return $customer->isAdmin() ? true : null;
 
     }
-    
+
     public function viewAny(Customer $customer): bool
     {
         return true;
@@ -36,9 +35,10 @@ class ProductPolicy
      */
     public function create(Customer $customer): bool
     {
-        if($customer->isAdmin()){
+        if ($customer->isAdmin()) {
             return true;
         }
+
         return false;
     }
 
@@ -47,9 +47,10 @@ class ProductPolicy
      */
     public function update(Customer $customer, Product $product): bool
     {
-       if($customer->isAdmin()){
+        if ($customer->isAdmin()) {
             return true;
         }
+
         return false;
     }
 
@@ -58,9 +59,10 @@ class ProductPolicy
      */
     public function delete(Customer $customer, Product $product): bool
     {
-        if($customer->isAdmin()){
+        if ($customer->isAdmin()) {
             return true;
         }
+
         return false;
     }
 
@@ -75,7 +77,7 @@ class ProductPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(Customer $customer ,  Product $product): bool
+    public function forceDelete(Customer $customer, Product $product): bool
     {
         return false;
     }

@@ -15,10 +15,10 @@ class OrderItemsResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'=>$this->id,
-            'quantity'=>$this->quantity,
-            'unit_price'=>$this->unit_price,
-            'product'=>$this->product
+            'id' => $this->id,
+            'quantity' => $this->quantity,
+            'unit_price' => $this->unit_price,
+            'product' => $this->product,
         ];
     }
 }

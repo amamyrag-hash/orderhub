@@ -7,7 +7,6 @@ use App\Http\Requests\ProductRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
-use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
@@ -17,6 +16,7 @@ class ProductController extends Controller
     public function index()
     {
         $product = Product::with('category')->paginate(10);
+
         return ProductResource::collection($product);
     }
 
@@ -25,7 +25,8 @@ class ProductController extends Controller
      */
     public function store(ProductRequest $request)
     {
-        $product= Product::create($request->validated());
+        $product = Product::create($request->validated());
+
         return (new ProductResource($product))->response()->setStatusCode(201);
     }
 

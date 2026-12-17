@@ -7,24 +7,26 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class Customer extends Authenticatable//این و باید بزاری
+class Customer extends Authenticatable // این و باید بزاری
 {
-    use HasFactory , HasApiTokens , Notifiable;
-    protected $fillable = ['name' , 'email' , 'phone' , 'address' , 'role'];
+    use HasApiTokens , HasFactory , Notifiable;
 
-    protected $hidden = ['password' , 'remember_token'];// وقتی مدل به جیسون تبدیل شد رمز را نشان نده
+    protected $fillable = ['name', 'email', 'phone', 'address', 'role'];
 
-    protected function casts(){
-        return ['password'=>'hashed'];
+    protected $hidden = ['password', 'remember_token']; // وقتی مدل به جیسون تبدیل شد رمز را نشان نده
+
+    protected function casts()
+    {
+        return ['password' => 'hashed'];
     }
+
     public function orders()
     {
         return $this->hasMany(Order::class);
     }
 
-    public function isAdmin():bool
+    public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
-    
 }

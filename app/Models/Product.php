@@ -9,8 +9,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Product extends Model
 {
     use HasFactory , SoftDeletes;
-    protected $fillable = ['name' , 'description' , 'price' , 'stock' ,'sku'] ;
-    public function orderItems(){
+
+    protected $fillable = ['name', 'description', 'price', 'stock', 'sku'];
+
+    public function orderItems()
+    {
         return $this->hasMany(OrderItem::class);
     }
 

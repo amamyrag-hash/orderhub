@@ -14,26 +14,24 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        
-    })
+    ->withMiddleware(function (Middleware $middleware): void {})
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
-        $exceptions->render(function (InsufficientStockException $e , Request $request){
+        $exceptions->render(function (InsufficientStockException $e, Request $request) {
             return response()->json([
-                'success'=>false,
-                'message'=>$e->getMessage(),
-                'errors'=>(object) []
-            ] , 409);
+                'success' => false,
+                'message' => $e->getMessage(),
+                'errors' => (object) [],
+            ], 409);
         });
 
-        $exceptions->render(function(NotFoundHttpException $e , Request $request){
+        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             return response()->json([
-                'success'=>false,
-                'message'=>'منبع پیدا نشد',
-                'errors'=>(object) []
-            ] , 404);
+                'success' => false,
+                'message' => 'منبع پیدا نشد',
+                'errors' => (object) [],
+            ], 404);
         });
     })->create();

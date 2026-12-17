@@ -5,18 +5,18 @@ namespace App\Policies;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class OrderPolicy
 {
     /**
      * Determine whether the user can view any models.
      */
-    public function before(Customer $customer , string $ability): ?bool
+    public function before(Customer $customer, string $ability): ?bool
     {
         return $customer->isAdmin() ? true : null;
 
     }
+
     public function viewAny(User $user): bool
     {
         return true;
@@ -27,7 +27,7 @@ class OrderPolicy
      */
     public function view(Customer $customer, Order $order): bool
     {
-        return $order->customer_id===$customer->id;
+        return $order->customer_id === $customer->id;
     }
 
     /**

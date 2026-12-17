@@ -2,15 +2,12 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Exceptions\InsufficientStockException;
-use App\Exceptions\ProductNotFoundException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Http\Resources\V1\OrderResource;
 use App\Models\Order;
 use App\Services\PlaceOrderService;
-use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
@@ -27,10 +24,11 @@ class OrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreOrderRequest $request , PlaceOrderService $service)
+    public function store(StoreOrderRequest $request, PlaceOrderService $service)
     {
-            $order= $service->handle($request->user(), $request->validated('items'));
-            return (new OrderResource($order->load('items.product')))->response()->setStatusCode(201);   
+        $order = $service->handle($request->user(), $request->validated('items'));
+
+        return (new OrderResource($order->load('items.product')))->response()->setStatusCode(201);
     }
 
     /**
@@ -47,6 +45,7 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order)
     {
         $order->update($request->validated());
+
         return new OrderResource($order->load('items.product'));
     }
 

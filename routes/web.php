@@ -18,9 +18,9 @@ Route::middleware('auth')->group(function () {
 
     // محصولات
     Route::resource('products', ProductController::class)->only(['index'])
-        ->middleware('can:viewAny,' . Product::class);
+        ->middleware('can:viewAny,'.Product::class);
     Route::resource('products', ProductController::class)->only(['create', 'store'])
-        ->middleware('can:create,' . Product::class);
+        ->middleware('can:create,'.Product::class);
     Route::resource('products', ProductController::class)->only(['edit', 'update'])
         ->middleware('can:update,product');
     Route::resource('products', ProductController::class)->only(['destroy'])
@@ -44,6 +44,6 @@ Route::middleware(['auth', 'can:access-admin-panel'])
 Route::get('category', function () {
     $categories = Category::withCount('products')->get();
     foreach ($categories as $category) {
-        echo $category->name . ':' . $category->products_count;
+        echo $category->name.':'.$category->products_count;
     }
 });

@@ -3,8 +3,8 @@
 namespace App\Reports;
 
 use App\Models\Product;
-use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Facades\DB;
 
 class TopProductsReport
@@ -33,14 +33,14 @@ class TopProductsReport
             ->join('orders as o', 'o.id', '=', 'oi.order_id')
             ->where('o.status', 'paid')
             ->groupBy(
-            'products.id',
-            'products.name',
-            'products.sku',
-            'products.price')
+                'products.id',
+                'products.name',
+                'products.sku',
+                'products.price')
             ->select('products.id',
-            'products.name',
-            'products.sku',
-            'products.price')
+                'products.name',
+                'products.sku',
+                'products.price')
             ->selectRaw('SUM(oi.quantity) as total_sold')
             ->selectRaw('SUM(oi.quantity * oi.unit_price) as revenue')
             ->selectRaw('COUNT(DISTINCT o.customer_id) as unique_customers')

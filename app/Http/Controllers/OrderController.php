@@ -7,10 +7,7 @@ use App\Exceptions\ProductNotFoundException;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
-use App\Models\OrderItem;
-use App\Models\Product;
 use App\Services\PlaceOrderService;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -22,9 +19,9 @@ class OrderController extends Controller
     public function index(Request $request)
     {
         return Order::visibleTo($request->user())
-        ->with('items.product')
-        ->latest()
-        ->paginate(10);
+            ->with('items.product')
+            ->latest()
+            ->paginate(10);
     }
 
     /**
@@ -38,18 +35,19 @@ class OrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreOrderRequest $request  , PlaceOrderService $service)
+    public function store(StoreOrderRequest $request, PlaceOrderService $service)
     {
-        try{
-            $order= $service->handle($request->user(), $request->validated('items'));
-            return response()->json([$order , 201]);
+        try {
+            $order = $service->handle($request->user(), $request->validated('items'));
 
-        }catch(InsufficientStockException | ProductNotFoundException $e){
+            return response()->json([$order, 201]);
+
+        } catch (InsufficientStockException|ProductNotFoundException $e) {
             return response()->json([
-                'message'=> $e->getMessage()
+                'message' => $e->getMessage(),
             ]);
         }
-       
+
     }
 
     /**
@@ -73,7 +71,7 @@ class OrderController extends Controller
      */
     public function update(UpdateOrderRequest $request, Order $order)
     {
-        DB::transaction(function() use ($request,$order ){
+        DB::transaction(function () use ($request, $order) {
             $order->update($request->validated());
         });
     }
@@ -84,6 +82,7 @@ class OrderController extends Controller
     public function destroy(Order $order)
     {
         $order->delete();
+
         return response()->noContent();
     }
 }
