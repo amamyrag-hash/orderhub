@@ -8,17 +8,18 @@ use App\Http\Requests\UpdateOrderRequest;
 use App\Http\Resources\V1\OrderResource;
 use App\Models\Order;
 use App\Services\PlaceOrderService;
+use Laravel\Mcp\Request;
 
 class OrderController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $order = Order::with('items')->paginate(15);
+       $order = Order::visibleTo($request->user())->with('items.product');
 
-        return OrderResource::collection($order);
+       return OrderResource::collection($order);
     }
 
     /**

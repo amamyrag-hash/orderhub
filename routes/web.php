@@ -1,23 +1,18 @@
 <?php
 
-<<<<<<< HEAD
 use App\Http\Controllers\DiscountController;
-=======
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
->>>>>>> database
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-<<<<<<< HEAD
 Route::get('/discount-demo', [DiscountController::class, 'show']);
-=======
 // جایگزین موقت چون صفحه‌ی لاگین ندارید (auth برای مهمان به route('login') ریدایرکت می‌کند)
 Route::get('/login', fn () => response('Login required', 401))->name('login');
 
@@ -54,4 +49,3 @@ Route::get('category', function () {
         echo $category->name.':'.$category->products_count;
     }
 });
->>>>>>> database

@@ -10,7 +10,7 @@ class Product extends Model
 {
     use HasFactory , SoftDeletes;
 
-    protected $fillable = ['name', 'description', 'price', 'stock', 'sku'];
+    protected $fillable = ['name', 'description', 'price', 'stock', 'sku', 'category_id'];
 
     public function orderItems()
     {

@@ -23,6 +23,7 @@ class ProductRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'category_id'=>['required', 'integer' , 'exists:categories,id'],
             'name' => ['required', 'string', 'max:100'],
             'sku' => ['required', 'string', 'max:50', 'unique:products,sku'],
             'description' => ['nullable', 'string'],

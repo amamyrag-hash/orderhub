@@ -3,10 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
-<<<<<<< HEAD
-=======
 use Illuminate\Database\Eloquent\Builder;
->>>>>>> database
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -32,7 +29,6 @@ class Order extends Model
             'status' => OrderStatus::class,
             'invoice_date' => 'datetime',
         ];
-
     }
 
     protected static function booted(): void
@@ -48,8 +44,6 @@ class Order extends Model
             }
         });
     }
-<<<<<<< HEAD
-=======
 
     public function scopeVisibleTo(Builder $query, Customer $customer): Builder
     {
@@ -59,5 +53,4 @@ class Order extends Model
 
         return $query->where('customer_id', $customer->id);
     }
->>>>>>> database
 }

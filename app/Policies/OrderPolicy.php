@@ -35,7 +35,7 @@ class OrderPolicy
      */
     public function create(Customer $customer): bool
     {
-        return false;
+        return true;
     }
 
     /**

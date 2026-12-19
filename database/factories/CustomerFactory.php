@@ -25,10 +25,8 @@ class CustomerFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'phone' => fake()->phoneNumber(),
             'address' => fake()->address(),
-<<<<<<< HEAD
-=======
             'password' => static::$password ??= Hash::make('password'),
->>>>>>> database
+
         ];
     }
 

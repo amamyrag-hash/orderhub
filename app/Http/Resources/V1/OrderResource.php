@@ -17,7 +17,7 @@ class OrderResource extends JsonResource
         return [
             'id' => $this->id,
             'status' => $this->status,
-            'total' => $this->total,
+            'total_amount' => $this->total_amount,
             'created_at' => $this->created_at->toDateTimeString(),
             'items' => OrderItemsResource::collection($this->whenLoaded('items')),
         ];
